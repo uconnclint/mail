@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Swish!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #101014;
+            font-family: "Nunito", Arial, sans-serif;
+        }
+
+        #game-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        canvas {
+            image-rendering: auto;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/phaser@3.88.2/dist/phaser.min.js"></script>
+    <script defer src="src/config/constants.js"></script>
+    <script defer src="src/helpers/SaveManager.js"></script>
+    <script defer src="src/helpers/CoinManager.js"></script>
+    <script defer src="src/helpers/ShopData.js"></script>
+    <script defer src="src/helpers/AudioManager.js"></script>
+    <script defer src="src/helpers/MathProblemGenerator.js"></script>
+    <script defer src="src/scenes/BootScene.js"></script>
+    <script defer src="src/scenes/TitleScene.js"></script>
+    <script defer src="src/scenes/DifficultySelectScene.js"></script>
+    <script defer src="src/scenes/GameScene.js"></script>
+    <script defer src="src/scenes/HalftimeScene.js"></script>
+    <script defer src="src/scenes/ResultScene.js"></script>
+    <script defer src="src/scenes/ShopScene.js"></script>
+    <script defer src="src/main.js"></script>
+</body>
+</html>

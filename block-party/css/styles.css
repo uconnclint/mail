@@ -1,0 +1,707 @@
+:root {
+  --cloud: #f0f4f8;
+  --sky: #dbeafe;
+  --sand: #e8dcc8;
+  --grid: #d4c5a9;
+  --blue: #3b82f6;
+  --yellow: #fbbf24;
+  --green: #22c55e;
+  --red: #ef4444;
+  --charcoal: #1e293b;
+  --slate: #64748b;
+  --white: #ffffff;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.18);
+  --soft-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  --button-radius: 8px;
+  font-family: "Nunito", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  touch-action: none;
+  color: var(--charcoal);
+  background: var(--cloud);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#app,
+#scene-root,
+#ui-overlay {
+  inset: 0;
+  position: fixed;
+}
+
+#scene-root canvas {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+#ui-overlay {
+  pointer-events: none;
+  z-index: 2;
+}
+
+#ui-overlay > .screen,
+#ui-overlay > .save-modal {
+  pointer-events: auto;
+}
+
+#ui-overlay > .hud {
+  pointer-events: none;
+}
+
+.screen {
+  align-items: center;
+  background: linear-gradient(180deg, rgba(240, 244, 248, 0.96), rgba(219, 234, 254, 0.88));
+  display: flex;
+  height: 100%;
+  justify-content: center;
+  padding: 24px;
+  width: 100%;
+}
+
+.title-stack,
+.picker-stack {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  max-width: 960px;
+  text-align: center;
+  width: min(100%, 960px);
+}
+
+.logo-word {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+  line-height: 0.95;
+  max-width: 900px;
+}
+
+.logo-word span {
+  color: var(--letter-color);
+  filter: drop-shadow(0 5px 0 rgba(15, 23, 42, 0.12));
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 84px;
+  letter-spacing: 0;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.9);
+}
+
+.tagline {
+  color: var(--slate);
+  font-size: 24px;
+  font-weight: 800;
+  margin: 0;
+}
+
+.primary-button,
+.pill-button,
+.tool-button,
+.icon-button,
+.save-button,
+.grade-button {
+  background: linear-gradient(180deg, #ffffff, #edf6ff);
+  border-radius: var(--button-radius);
+  box-shadow: var(--soft-shadow);
+  color: var(--charcoal);
+  font-weight: 900;
+  min-height: 48px;
+  transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(180deg, #60a5fa, var(--blue));
+  color: var(--white);
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 30px;
+  min-width: 180px;
+  padding: 18px 32px;
+}
+
+.primary-button:active,
+.pill-button:active,
+.tool-button:active,
+.icon-button:active,
+.save-button:active,
+.grade-button:active {
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.16);
+  transform: scale(0.95);
+}
+
+.toy-preview {
+  height: 150px;
+  max-width: 420px;
+  position: relative;
+  width: min(78vw, 420px);
+}
+
+.toy-preview .mini-block {
+  animation: bob 2.6s ease-in-out infinite;
+  background: var(--block-color);
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  height: 56px;
+  position: absolute;
+  transform: rotate(var(--tilt));
+  width: 56px;
+}
+
+.mini-block:nth-child(1) { left: 110px; top: 72px; }
+.mini-block:nth-child(2) { left: 166px; top: 72px; animation-delay: 90ms; }
+.mini-block:nth-child(3) { left: 222px; top: 72px; animation-delay: 180ms; }
+.mini-block:nth-child(4) { left: 138px; top: 18px; animation-delay: 240ms; }
+.mini-block:nth-child(5) { left: 194px; top: 18px; animation-delay: 300ms; }
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0) rotate(var(--tilt)); }
+  50% { transform: translateY(-8px) rotate(var(--tilt)); }
+}
+
+.grade-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 840px);
+}
+
+.grade-button {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  justify-content: center;
+  min-height: 220px;
+  padding: 18px;
+}
+
+.grade-icon {
+  align-items: center;
+  background: linear-gradient(180deg, var(--icon-a), var(--icon-b));
+  border: 3px solid rgba(255, 255, 255, 0.86);
+  border-radius: 8px;
+  box-shadow: inset 0 -7px 0 rgba(15, 23, 42, 0.1);
+  color: white;
+  display: flex;
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 42px;
+  height: 104px;
+  justify-content: center;
+  width: 104px;
+}
+
+.grade-title {
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 24px;
+}
+
+.grade-caption {
+  color: var(--slate);
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.hud {
+  inset: 0;
+  position: fixed;
+  pointer-events: none;
+}
+
+.hud * {
+  pointer-events: auto;
+}
+
+.palette {
+  align-items: center;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-radius: 8px;
+  box-shadow: var(--soft-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  left: 16px;
+  padding: 12px 10px;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.swatch {
+  background:
+    radial-gradient(circle at 30% 28%, rgba(255, 255, 255, 0.52), transparent 24px),
+    var(--swatch);
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  border-radius: 999px;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.2);
+  height: var(--swatch-size, 42px);
+  min-height: 40px;
+  min-width: 40px;
+  position: relative;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 150ms ease;
+  width: var(--swatch-size, 42px);
+}
+
+.swatch::after {
+  border-radius: inherit;
+  content: "";
+  inset: 7px;
+  opacity: 0.18;
+  position: absolute;
+  background-image: var(--pattern);
+}
+
+.swatch.is-selected {
+  box-shadow: 0 0 0 4px #ffffff, 0 0 0 8px rgba(59, 130, 246, 0.55), var(--soft-shadow);
+  transform: scale(1.14);
+}
+
+.toolbar {
+  align-items: center;
+  bottom: 18px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  left: 50%;
+  max-width: calc(100vw - 32px);
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.tool-button,
+.icon-button {
+  align-items: center;
+  display: inline-flex;
+  flex-direction: column;
+  font-family: "Nunito", sans-serif;
+  font-size: 13px;
+  gap: 2px;
+  height: 58px;
+  justify-content: center;
+  min-width: 58px;
+  padding: 5px 8px;
+}
+
+.tool-glyph {
+  display: block;
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 22px;
+  line-height: 1;
+}
+
+.tool-button.is-active,
+.icon-button.is-active {
+  background: linear-gradient(180deg, #60a5fa, var(--blue));
+  color: #ffffff;
+}
+
+.tool-button:disabled {
+  cursor: default;
+  opacity: 0.45;
+  transform: none;
+}
+
+.stats-panel {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.92);
+  border-radius: 8px;
+  box-shadow: var(--soft-shadow);
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, minmax(88px, 1fr));
+  padding: 12px;
+  position: absolute;
+  right: 16px;
+  top: 16px;
+}
+
+.stat {
+  background: rgba(240, 244, 248, 0.75);
+  border-radius: 8px;
+  min-width: 88px;
+  padding: 8px 10px;
+}
+
+.stat.is-highlighted {
+  animation: statGlow 1s ease-in-out infinite;
+}
+
+.stat-value {
+  display: block;
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 28px;
+  line-height: 1;
+  transition: transform 150ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.stat-value.is-pulsing {
+  transform: scale(1.24);
+}
+
+.stat-label {
+  color: var(--slate);
+  display: block;
+  font-size: 14px;
+  font-weight: 900;
+  margin-top: 3px;
+}
+
+@keyframes statGlow {
+  0%, 100% { box-shadow: 0 0 0 rgba(251, 191, 36, 0); }
+  50% { box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.35); }
+}
+
+.challenge-launch {
+  background: linear-gradient(180deg, #fde68a, var(--yellow));
+  bottom: 18px;
+  color: var(--charcoal);
+  font-size: 16px;
+  height: 64px;
+  position: absolute;
+  right: 18px;
+  width: 72px;
+}
+
+.challenge-card {
+  background: #ffffff;
+  border: 1px solid #e6d9bf;
+  border-radius: 8px;
+  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.22);
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 18px;
+  position: absolute;
+  right: 18px;
+  top: 110px;
+  transform: translateX(125%) rotate(1deg);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  width: 360px;
+}
+
+.challenge-card.is-open {
+  transform: translateX(0) rotate(1deg);
+}
+
+.challenge-card.is-complete {
+  animation: cardWiggle 380ms ease;
+}
+
+.challenge-corner {
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 49%, #f8e7bd 50%, #f8e7bd 100%);
+  height: 34px;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 34px;
+}
+
+.card-close {
+  background: #eef2f7;
+  border-radius: 999px;
+  color: var(--charcoal);
+  font-weight: 900;
+  height: 34px;
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  width: 34px;
+}
+
+.card-visual {
+  align-items: center;
+  background: linear-gradient(180deg, #f8fbff, #eef6ff);
+  border-radius: 8px;
+  display: flex;
+  height: 130px;
+  justify-content: center;
+  margin: 10px 0 14px;
+  overflow: hidden;
+}
+
+.card-title {
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 28px;
+  margin: 0 42px 0 0;
+}
+
+.card-text {
+  color: var(--charcoal);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 0 0 14px;
+}
+
+.card-target {
+  align-items: center;
+  color: var(--blue);
+  display: flex;
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 52px;
+  gap: 10px;
+  justify-content: center;
+}
+
+.card-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.pill-button {
+  padding: 10px 14px;
+}
+
+.gold-star {
+  align-items: center;
+  background: linear-gradient(180deg, #fef3c7, #f59e0b);
+  border-radius: 999px;
+  box-shadow: var(--shadow);
+  color: #78350f;
+  display: none;
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  font-size: 36px;
+  height: 76px;
+  justify-content: center;
+  position: absolute;
+  right: 22px;
+  top: 70px;
+  width: 76px;
+}
+
+.challenge-card.is-complete .gold-star {
+  animation: starPop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+}
+
+@keyframes cardWiggle {
+  0%, 100% { transform: translateX(0) rotate(1deg); }
+  30% { transform: translateX(0) rotate(-3deg); }
+  65% { transform: translateX(0) rotate(3deg); }
+}
+
+@keyframes starPop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+.save-modal {
+  align-items: center;
+  background: rgba(15, 23, 42, 0.38);
+  display: flex;
+  inset: 0;
+  justify-content: center;
+  padding: 18px;
+  position: fixed;
+}
+
+.save-dialog {
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(15, 23, 42, 0.3);
+  max-height: min(740px, 92vh);
+  overflow: auto;
+  padding: 20px;
+  width: min(760px, 100%);
+}
+
+.dialog-title-row {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.dialog-title-row h2 {
+  font-family: "Fredoka One", "Nunito", sans-serif;
+  margin: 0;
+}
+
+.save-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.save-button {
+  padding: 11px 14px;
+}
+
+.save-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.save-card {
+  background: #f8fafc;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  box-shadow: var(--soft-shadow);
+  overflow: hidden;
+  text-align: left;
+}
+
+.save-card-button {
+  background: transparent;
+  color: inherit;
+  display: block;
+  padding: 0;
+  text-align: left;
+  width: 100%;
+}
+
+.save-card img {
+  background: #dbeafe;
+  display: block;
+  height: 140px;
+  object-fit: cover;
+  width: 100%;
+}
+
+.save-card-body {
+  padding: 10px;
+}
+
+.save-card-title {
+  display: block;
+  font-weight: 900;
+}
+
+.save-card-meta {
+  color: var(--slate);
+  display: block;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.empty-saves {
+  color: var(--slate);
+  font-size: 18px;
+  font-weight: 800;
+  grid-column: 1 / -1;
+  padding: 28px;
+  text-align: center;
+}
+
+#toast {
+  background: rgba(30, 41, 59, 0.92);
+  border-radius: 8px;
+  bottom: 96px;
+  color: #ffffff;
+  font-weight: 900;
+  left: 50%;
+  opacity: 0;
+  padding: 12px 18px;
+  pointer-events: none;
+  position: fixed;
+  transform: translate(-50%, 12px);
+  transition: opacity 180ms ease, transform 180ms ease;
+  z-index: 4;
+}
+
+#toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .logo-word span {
+    font-size: 50px;
+  }
+
+  .tagline {
+    font-size: 20px;
+  }
+
+  .grade-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grade-button {
+    min-height: 128px;
+    flex-direction: row;
+    text-align: left;
+  }
+
+  .grade-icon {
+    height: 82px;
+    width: 82px;
+  }
+
+  .stats-panel {
+    grid-template-columns: repeat(2, minmax(72px, 1fr));
+    padding: 8px;
+  }
+
+  .stat {
+    min-width: 72px;
+    padding: 7px;
+  }
+
+  .stat-value {
+    font-size: 24px;
+  }
+
+  .palette {
+    gap: 7px;
+    left: 8px;
+    padding: 8px 7px;
+  }
+
+  .toolbar {
+    bottom: 8px;
+    gap: 6px;
+  }
+
+  .tool-button,
+  .icon-button {
+    font-size: 11px;
+    height: 50px;
+    min-width: 50px;
+    padding: 4px 5px;
+  }
+
+  .challenge-launch {
+    bottom: 70px;
+    height: 54px;
+    right: 10px;
+    width: 58px;
+  }
+
+  .challenge-card {
+    right: 10px;
+    top: 100px;
+  }
+
+  .save-grid {
+    grid-template-columns: 1fr;
+  }
+}

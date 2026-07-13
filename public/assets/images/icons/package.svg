@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Package icon placeholder</title>
+  <desc id="desc">A wrapped parcel icon for delivery items and collectible mail.</desc>
+  <rect width="256" height="256" rx="40" fill="#fff4e0"/>
+  <rect x="52" y="58" width="152" height="140" rx="20" fill="#d9b07e" stroke="#6f4f2b" stroke-width="10"/>
+  <path d="M52 108h152" stroke="#6f4f2b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M128 58v140" stroke="#6f4f2b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M98 58c0 18 12 32 30 50 18-18 30-32 30-50" fill="#ffcf66" stroke="#6f4f2b" stroke-width="8" stroke-linejoin="round"/>
+  <circle cx="88" cy="160" r="10" fill="#ff9f5a"/>
+  <circle cx="168" cy="160" r="10" fill="#b7df6d"/>
+</svg>

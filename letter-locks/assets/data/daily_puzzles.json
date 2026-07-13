@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-04-10",
+    "letters": ["R", "A", "T", "E", "S", "I", "N", "G", "O"],
+    "locked": [1, 4],
+    "vault_word": "ROASTING"
+  },
+  {
+    "date": "2026-04-11",
+    "letters": ["P", "L", "A", "N", "E", "T", "S", "R", "O"],
+    "locked": [2, 6],
+    "vault_word": "PLANETS"
+  },
+  {
+    "date": "2026-04-12",
+    "letters": ["C", "R", "A", "F", "T", "S", "M", "E", "N"],
+    "locked": [2, 5],
+    "vault_word": "CRAFTS"
+  }
+]

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Mail icon placeholder</title>
+  <desc id="desc">A simple envelope icon with paper-cutout styling.</desc>
+  <rect width="256" height="256" rx="40" fill="#fff2dc"/>
+  <rect x="34" y="52" width="188" height="150" rx="24" fill="#fffaf1" stroke="#6f4f2b" stroke-width="12"/>
+  <path d="M50 74L128 136L206 74" fill="none" stroke="#6f4f2b" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 176L100 128" fill="none" stroke="#6f4f2b" stroke-width="12" stroke-linecap="round"/>
+  <path d="M206 176L156 128" fill="none" stroke="#6f4f2b" stroke-width="12" stroke-linecap="round"/>
+  <circle cx="128" cy="128" r="22" fill="#ff9f5a" stroke="#6f4f2b" stroke-width="8"/>
+</svg>

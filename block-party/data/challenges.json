@@ -1,0 +1,38 @@
+{
+  "k1": [
+    { "id": 1, "title": "Tall Tower", "prompt": "", "target": "5", "visual": "tower", "stat": "height", "condition": { "type": "minHeight", "value": 5 } },
+    { "id": 2, "title": "Color Trio", "prompt": "", "target": "3", "visual": "colors", "stat": "colors", "condition": { "type": "minUniqueColors", "value": 3 } },
+    { "id": 3, "title": "Stack Ten", "prompt": "", "target": "10", "visual": "stack", "stat": "blocks", "condition": { "type": "minCount", "value": 10 } },
+    { "id": 4, "title": "Same Wide Tall", "prompt": "", "target": "=", "visual": "measure", "stat": "height", "condition": { "type": "widthHeightClose", "tolerance": 1 } },
+    { "id": 5, "title": "Floor", "prompt": "", "target": "3x3", "visual": "floor", "stat": "base", "condition": { "type": "has3x3Floor" } },
+    { "id": 6, "title": "Bridge", "prompt": "", "target": "", "visual": "bridge", "stat": "blocks", "condition": { "type": "hasBridge" } },
+    { "id": 7, "title": "Taller", "prompt": "", "target": "8", "visual": "tower", "stat": "height", "condition": { "type": "minHeight", "value": 8 } },
+    { "id": 8, "title": "Two Colors", "prompt": "", "target": "2", "visual": "colors", "stat": "colors", "condition": { "type": "compound", "all": [{ "type": "exactUniqueColors", "value": 2 }, { "type": "minCount", "value": 5 }] } },
+    { "id": 9, "title": "L Shape", "prompt": "", "target": "L", "visual": "lshape", "stat": "base", "condition": { "type": "hasLShape" } },
+    { "id": 10, "title": "Twenty", "prompt": "", "target": "20", "visual": "stack", "stat": "blocks", "condition": { "type": "minCount", "value": 20 } }
+  ],
+  "23": [
+    { "id": 1, "title": "Castle Count", "prompt": "Build a castle with exactly 25 blocks.", "visual": "castle", "stat": "blocks", "condition": { "type": "exactCount", "value": 25 } },
+    { "id": 2, "title": "Mirror Build", "prompt": "Create something symmetrical.", "visual": "symmetry", "stat": "base", "condition": { "type": "isSymmetrical", "exactColor": false } },
+    { "id": 3, "title": "Tall With 15", "prompt": "Build the tallest tower using only 15 blocks.", "visual": "tower", "stat": "height", "condition": { "type": "compound", "all": [{ "type": "maxCount", "value": 15 }, { "type": "minHeight", "value": 10 }] } },
+    { "id": 4, "title": "Four By Four", "prompt": "Design a structure with a 4 by 4 base.", "visual": "floor", "stat": "base", "condition": { "type": "hasSolidBase", "width": 4, "depth": 4 } },
+    { "id": 5, "title": "Twin Towers", "prompt": "Build two separate towers of equal height.", "visual": "towers", "stat": "height", "condition": { "type": "equalTowers" } },
+    { "id": 6, "title": "Five Colors", "prompt": "Use exactly 5 colors.", "visual": "colors", "stat": "colors", "condition": { "type": "exactUniqueColors", "value": 5 } },
+    { "id": 7, "title": "No Gap Wall", "prompt": "Build a wall with no gaps.", "visual": "wall", "stat": "base", "condition": { "type": "solidWall" } },
+    { "id": 8, "title": "Six Step Stairs", "prompt": "Make a staircase that goes up 6 levels.", "visual": "stairs", "stat": "height", "condition": { "type": "staircase", "levels": 6 } },
+    { "id": 9, "title": "Efficient Tower", "prompt": "Use fewer than 12 blocks and make it at least 5 tall.", "visual": "tower", "stat": "height", "condition": { "type": "compound", "all": [{ "type": "maxCount", "value": 11 }, { "type": "minHeight", "value": 5 }] } },
+    { "id": 10, "title": "Hollow Box", "prompt": "Create a hollow box with empty space inside.", "visual": "box", "stat": "base", "condition": { "type": "hollowBox" } }
+  ],
+  "34": [
+    { "id": 1, "title": "Volume 24", "prompt": "Build a rectangular prism with a volume of 24 cubic units.", "visual": "volume", "stat": "blocks", "condition": { "type": "rectPrismVolume", "value": 24 } },
+    { "id": 2, "title": "Tall Symmetry", "prompt": "Create a symmetrical structure at least 8 blocks tall.", "visual": "symmetry", "stat": "height", "condition": { "type": "compound", "all": [{ "type": "isSymmetrical", "exactColor": true }, { "type": "minHeight", "value": 8 }] } },
+    { "id": 3, "title": "Same Volume", "prompt": "Build 2 structures with the same volume but different shapes.", "visual": "volume", "stat": "blocks", "condition": { "type": "sameVolumeDifferentShapes" } },
+    { "id": 4, "title": "Perimeter 16", "prompt": "Make the base perimeter equal exactly 16.", "visual": "measure", "stat": "base", "condition": { "type": "basePerimeter", "value": 16 } },
+    { "id": 5, "title": "Volume And Colors", "prompt": "Build volume greater than 30 using only 3 colors.", "visual": "colors", "stat": "blocks", "condition": { "type": "compound", "all": [{ "type": "minCount", "value": 31 }, { "type": "exactUniqueColors", "value": 3 }] } },
+    { "id": 6, "title": "Repeat Pattern", "prompt": "Create a pattern that repeats 3 times.", "visual": "pattern", "stat": "colors", "condition": { "type": "repeatingPattern", "repeats": 3 } },
+    { "id": 7, "title": "Base 12 Height 6", "prompt": "Build a base area of 12 and height at least 6.", "visual": "volume", "stat": "base", "condition": { "type": "compound", "all": [{ "type": "exactBaseArea", "value": 12 }, { "type": "minHeight", "value": 6 }] } },
+    { "id": 8, "title": "Double Height", "prompt": "Design two towers where one is exactly double the height.", "visual": "towers", "stat": "height", "condition": { "type": "doubleTowerHeight" } },
+    { "id": 9, "title": "Enclosed Room", "prompt": "Build the largest enclosed room you can.", "visual": "box", "stat": "base", "condition": { "type": "hollowBox" } },
+    { "id": 10, "title": "Sparse Volume", "prompt": "Use 20 blocks or fewer with a bounding volume of at least 60.", "visual": "measure", "stat": "blocks", "condition": { "type": "compound", "all": [{ "type": "maxCount", "value": 20 }, { "type": "minBoundingVolume", "value": 60 }] } }
+  ]
+}

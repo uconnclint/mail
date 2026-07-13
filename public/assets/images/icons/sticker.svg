@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Sticker icon placeholder</title>
+  <desc id="desc">A small sticker sheet style icon with playful rounded corners.</desc>
+  <rect width="256" height="256" rx="40" fill="#eef8ff"/>
+  <rect x="42" y="40" width="132" height="160" rx="24" fill="#fffaf1" stroke="#6f4f2b" stroke-width="10"/>
+  <rect x="78" y="74" width="78" height="88" rx="20" fill="#b7df6d" stroke="#6f4f2b" stroke-width="8"/>
+  <circle cx="108" cy="108" r="10" fill="#fffaf1"/>
+  <circle cx="132" cy="108" r="10" fill="#fffaf1"/>
+  <path d="M96 134c10 12 26 12 36 0" fill="none" stroke="#6f4f2b" stroke-width="8" stroke-linecap="round"/>
+  <path d="M182 176l32 8-8 32-32-8z" fill="#ff9f5a" stroke="#6f4f2b" stroke-width="8" stroke-linejoin="round"/>
+</svg>

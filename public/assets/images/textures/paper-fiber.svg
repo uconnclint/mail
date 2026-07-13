@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Paper fiber texture placeholder</title>
+  <desc id="desc">A subtle repeating paper grain texture for cards and panels.</desc>
+  <rect width="256" height="256" fill="#fff9f0"/>
+  <g stroke="#d6c4a8" stroke-width="2" opacity="0.45" stroke-linecap="round">
+    <path d="M18 34h34"/>
+    <path d="M66 48h44"/>
+    <path d="M132 26h30"/>
+    <path d="M178 38h56"/>
+    <path d="M28 92h48"/>
+    <path d="M116 88h56"/>
+    <path d="M192 102h38"/>
+    <path d="M18 156h52"/>
+    <path d="M94 148h68"/>
+    <path d="M186 168h38"/>
+    <path d="M30 214h72"/>
+    <path d="M146 214h88"/>
+  </g>
+  <g fill="#eadbc7" opacity="0.5">
+    <circle cx="50" cy="54" r="3"/>
+    <circle cx="106" cy="138" r="4"/>
+    <circle cx="190" cy="82" r="3"/>
+    <circle cx="222" cy="190" r="5"/>
+    <circle cx="84" cy="198" r="4"/>
+    <circle cx="152" cy="40" r="4"/>
+  </g>
+</svg>

@@ -1,0 +1,80 @@
+const neighborhoods = [
+  {
+    id: "goo-gulch",
+    name: "Goo Gulch",
+    tone: "Splashy, squishy, and wonderfully wobbly.",
+    visualMotif: "Blue puddles, bubble signs, and shiny sidewalks.",
+    weatherRules: ["wet", "foggy"],
+    deliveryRules: ["prefer sealed mail", "avoid paper if soaked"],
+    unlockOrder: 1,
+    signatureClues: ["slimy", "waterproof", "sealed"],
+  },
+  {
+    id: "fang-street",
+    name: "Fang Street",
+    tone: "A little spooky, a little classy, and very tidy.",
+    visualMotif: "Tall houses, moon pennants, and elegant bat mailboxes.",
+    weatherRules: ["night", "windy"],
+    deliveryRules: ["watch for similar names", "use careful label checks"],
+    unlockOrder: 2,
+    signatureClues: ["batty", "noisy", "midnight"],
+  },
+  {
+    id: "pumpkin-plaza",
+    name: "Pumpkin Plaza",
+    tone: "Warm, snack-filled, and always smells like pie.",
+    visualMotif: "Orange stalls, leaf garlands, and friendly lanterns.",
+    weatherRules: ["harvest", "breezy"],
+    deliveryRules: ["seasonal items go here", "fragile baked goods need padding"],
+    unlockOrder: 3,
+    signatureClues: ["sweet", "seasonal", "glowy"],
+  },
+  {
+    id: "howl-heights",
+    name: "Howl Heights",
+    tone: "Cozy rooftops with singing chimneys and fast runners.",
+    visualMotif: "Hilltop mailboxes, kite strings, and fuzzy banners.",
+    weatherRules: ["windy", "clear"],
+    deliveryRules: ["light items can travel farther", "listen for sequence clues"],
+    unlockOrder: 4,
+    signatureClues: ["loud", "floofy", "urgent"],
+  },
+  {
+    id: "tentacle-terrace",
+    name: "Tentacle Terrace",
+    tone: "Curvy porches, clever tools, and lots of helpful hooks.",
+    visualMotif: "Sea-green rails, spiral stairs, and shell patterns.",
+    weatherRules: ["rainy", "tide-high"],
+    deliveryRules: ["waterproof mail gets priority", "use special slots for odd shapes"],
+    unlockOrder: 5,
+    signatureClues: ["flexible", "waterproof", "shiny"],
+  },
+  {
+    id: "lantern-lane",
+    name: "Lantern Lane",
+    tone: "Bright, careful, and glow-in-the-dark friendly.",
+    visualMotif: "Paper lanterns, glowing windows, and neat little hedges.",
+    weatherRules: ["dim", "stormwatch"],
+    deliveryRules: ["protect fragile lights", "deliver bright items before dusk"],
+    unlockOrder: 6,
+    signatureClues: ["bright", "careful", "safe"],
+  },
+  {
+    id: "cobweb-court",
+    name: "Cobweb Court",
+    tone: "Quiet porches, soft corners, and very tidy corners of the town.",
+    visualMotif: "Web-pattern awnings, tiny lamps, and clipped hedges.",
+    weatherRules: ["misty", "still"],
+    deliveryRules: ["tiny parcels go here", "careful handling keeps the webs neat"],
+    unlockOrder: 7,
+    signatureClues: ["surprising", "tiny", "gentle"],
+  },
+];
+
+const neighborhoodById = Object.freeze(
+  Object.fromEntries(
+    neighborhoods.map((neighborhood) => [neighborhood.id, Object.freeze({ ...neighborhood })]),
+  ),
+);
+
+export { neighborhoods, neighborhoodById };

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Mailroom shelf background placeholder</title>
+  <desc id="desc">A cozy paper mailroom with shelves, bins, labels, and a soft texture for gameplay panels.</desc>
+  <defs>
+    <linearGradient id="wall" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbefde"/>
+      <stop offset="100%" stop-color="#f5ddbc"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#wall)"/>
+  <rect x="80" y="100" width="1440" height="700" rx="42" fill="#fff8ef" stroke="#8b5e3c" stroke-width="12"/>
+  <g fill="#d7b48a" opacity="0.9">
+    <rect x="130" y="170" width="1340" height="18" rx="9"/>
+    <rect x="130" y="360" width="1340" height="18" rx="9"/>
+    <rect x="130" y="550" width="1340" height="18" rx="9"/>
+    <rect x="130" y="740" width="1340" height="18" rx="9"/>
+  </g>
+  <g stroke="#8b5e3c" stroke-width="8" fill="#ffe9c2">
+    <rect x="150" y="210" width="230" height="110" rx="20"/>
+    <rect x="410" y="210" width="230" height="110" rx="20"/>
+    <rect x="670" y="210" width="230" height="110" rx="20"/>
+    <rect x="930" y="210" width="230" height="110" rx="20"/>
+    <rect x="1190" y="210" width="230" height="110" rx="20"/>
+    <rect x="150" y="400" width="230" height="110" rx="20"/>
+    <rect x="410" y="400" width="230" height="110" rx="20"/>
+    <rect x="670" y="400" width="230" height="110" rx="20"/>
+    <rect x="930" y="400" width="230" height="110" rx="20"/>
+    <rect x="1190" y="400" width="230" height="110" rx="20"/>
+    <rect x="150" y="590" width="230" height="110" rx="20"/>
+    <rect x="410" y="590" width="230" height="110" rx="20"/>
+    <rect x="670" y="590" width="230" height="110" rx="20"/>
+    <rect x="930" y="590" width="230" height="110" rx="20"/>
+    <rect x="1190" y="590" width="230" height="110" rx="20"/>
+  </g>
+  <g fill="#8ecae6" opacity="0.7">
+    <circle cx="260" cy="266" r="20"/>
+    <circle cx="520" cy="266" r="20"/>
+    <circle cx="780" cy="266" r="20"/>
+    <circle cx="1040" cy="266" r="20"/>
+    <circle cx="1300" cy="266" r="20"/>
+  </g>
+  <g font-family="Trebuchet MS, Verdana, sans-serif" text-anchor="middle" fill="#8b5e3c">
+    <text x="800" y="840" font-size="36" font-weight="700">sorted by squeaks, stamps, and mysterious sighs</text>
+  </g>
+</svg>

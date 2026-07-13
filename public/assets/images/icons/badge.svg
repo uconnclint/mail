@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Badge icon placeholder</title>
+  <desc id="desc">A star badge icon for achievements and sticker rewards.</desc>
+  <rect width="256" height="256" rx="40" fill="#fff6e8"/>
+  <path d="M128 34l26 50 55 8-40 39 10 55-51-27-51 27 10-55-40-39 55-8z" fill="#ffcf66" stroke="#6f4f2b" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="128" cy="128" r="28" fill="#fffaf1" stroke="#6f4f2b" stroke-width="8"/>
+  <path d="M114 128l9 9 18-22" fill="none" stroke="#3d6948" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

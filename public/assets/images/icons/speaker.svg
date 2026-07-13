@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Speaker icon placeholder</title>
+  <desc id="desc">A friendly read-aloud button icon with small sound waves.</desc>
+  <rect width="256" height="256" rx="40" fill="#fff6e8"/>
+  <path d="M62 150v-44h34l42-34v112l-42-34z" fill="#8ecae6" stroke="#6f4f2b" stroke-width="10" stroke-linejoin="round"/>
+  <path d="M152 92c18 14 18 58 0 72" fill="none" stroke="#6f4f2b" stroke-width="10" stroke-linecap="round"/>
+  <path d="M176 70c26 22 26 94 0 116" fill="none" stroke="#6f4f2b" stroke-width="10" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="90" cy="128" r="10" fill="#fffaf1"/>
+</svg>
