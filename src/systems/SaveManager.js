@@ -1,90 +1,68 @@
 import { badges, collectibles, neighborhoods } from "../data/index.js";
+import { CE, mergeSaveWithDefaults } from "../engine-bridge.js";
 
-const STORAGE_KEY = "mystery-mailroom-save-v1";
-
-function defaultSaveData() {
-  const firstNeighborhood = neighborhoods
-    .slice()
-    .sort((left, right) => left.unlockOrder - right.unlockOrder)[0];
-
-  return {
-    version: 1,
-    settings: {
-      soundOn: true,
-      readAloudOn: true,
-      speechRate: 1,
-    },
-    progress: {
-      unlockedNeighborhoodIds: [firstNeighborhood.id],
-      ownedCollectibleIds: [],
-      unlockedBadgeIds: [],
-      lastSummary: null,
-    },
-    stats: {
-      shiftsStarted: 0,
-      shiftsCompleted: 0,
-      totalDeliveries: 0,
-      totalCorrect: 0,
-      totalIncorrect: 0,
-      bestStreak: 0,
-      perfectShifts: 0,
-      noHintShifts: 0,
-      readAloudUses: 0,
-      hintsUsed: 0,
-      sequenceSolved: 0,
-      causeEffectSolved: 0,
-      contradictionSolved: 0,
-      multiClueSolved: 0,
-      hardCasesSolved: 0,
-      neighborhoodsVisited: [],
-      weatherCasesSolved: 0,
-    },
-  };
-}
+// ============================================================
+// SaveManager — thin facade over the shared engine save service
+// (CE.save, see ../engine-bridge.js). Keeps the ORIGINAL public API
+// EXACTLY (load/mergeWithDefaults/persist/getSnapshot/getSettings/
+// updateSettings/startShift/getUnlockedNeighborhoods/
+// getLastSavedLabel/applyShiftResults/unlockCollectibles/
+// unlockBadges/unlockNextNeighborhood/countOwnedCollectiblesByCategory/
+// getBadgeStatus), so every scene that imports SaveManager is
+// completely unchanged by this commit.
+//
+// `this.data` is now a GETTER over CE.save.get() — the engine's own
+// "live, mutable state object" (engine/core/save.js's own wording).
+// Every method below that mutates `this.data.progress.X`/
+// `this.data.stats.X` in place and then calls `this.persist()` keeps
+// working byte-for-byte unchanged, because it's mutating the SAME live
+// object CE.save holds internally, not a local copy. What moved into
+// the engine: storage probing, in-memory fallback on locked-down
+// storage, debounced writes with a pagehide/visibilitychange
+// auto-flush, and the mystery-mailroom-save-v1 legacy-key adoption
+// (engine-bridge.js's saveMigrate — see that file for the deep-merge
+// rationale and the deliberately-NOT-enabled ctx.progress note).
+//
+// getSettings()/updateSettings() are UNCHANGED in this commit — they
+// still read/write `this.data.settings`, now backed by CE.save instead
+// of raw localStorage, with no behavior difference. A later commit
+// (AudioManager/ReadAloudManager -> CE.settings, Q11 start-muted)
+// re-points these two methods at CE.settings instead and retires
+// `settings` from the save blob — kept separate on purpose so this
+// commit is a pure backing-store swap with a verifiable zero-behavior-
+// change checklist of its own.
+// ============================================================
 
 export class SaveManager {
   constructor() {
-    this.storageKey = STORAGE_KEY;
-    this.data = this.load();
     this.lastSavedAt = Date.now();
   }
 
+  get data() {
+    return CE.save.get();
+  }
+
+  // No longer parses raw storage (CE.save already loaded — including
+  // legacy-key adoption — at module-eval time, before this class is
+  // ever constructed). Kept for API compatibility: returns the current
+  // live state, same as every other read in this file.
   load() {
-    try {
-      const raw = window.localStorage.getItem(this.storageKey);
-
-      if (!raw) {
-        return defaultSaveData();
-      }
-
-      return this.mergeWithDefaults(JSON.parse(raw));
-    } catch {
-      return defaultSaveData();
-    }
+    return this.data;
   }
 
   mergeWithDefaults(partialSave) {
-    const defaults = defaultSaveData();
-    return {
-      ...defaults,
-      ...partialSave,
-      settings: {
-        ...defaults.settings,
-        ...(partialSave.settings || {}),
-      },
-      progress: {
-        ...defaults.progress,
-        ...(partialSave.progress || {}),
-      },
-      stats: {
-        ...defaults.stats,
-        ...(partialSave.stats || {}),
-      },
-    };
+    return mergeSaveWithDefaults(partialSave);
   }
 
+  // Debounced now (CE.save.save()), not a synchronous
+  // window.localStorage.setItem — CE.save's own pagehide/
+  // visibilitychange listeners still flush immediately on tab close or
+  // backgrounding, so nothing is lost, it just may land a few hundred
+  // ms later than before. lastSavedAt marks when persist() was called,
+  // same as originally (used only for the "Saved on this device at
+  // HH:MM" label — imperceptible either way at that resolution).
   persist() {
-    window.localStorage.setItem(this.storageKey, JSON.stringify(this.data));
+    CE.save.save();
     this.lastSavedAt = Date.now();
     return this.lastSavedAt;
   }
