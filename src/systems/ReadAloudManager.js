@@ -1,6 +1,12 @@
+import { CE } from "../engine-bridge.js";
+
+// Settings (readAloud on/off, speechRate) are backed by CE.settings —
+// single source of truth, same pattern as AudioManager.js. Everything
+// else here (SpeechSynthesis playback itself) is UNCHANGED — this
+// migration keeps ReadAloudManager's own SpeechSynthesis internals
+// rather than adopting core/speech.js's clip-bank+TTS-fallback system.
 export class ReadAloudManager {
-  constructor(saveManager) {
-    this.saveManager = saveManager;
+  constructor() {
     this.synth = typeof window !== "undefined" ? window.speechSynthesis : null;
     this.lastText = "";
   }
@@ -10,19 +16,28 @@ export class ReadAloudManager {
   }
 
   isEnabled() {
-    return this.saveManager.getSettings().readAloudOn;
+    try {
+      return !!CE.settings.get('readAloud');
+    } catch {
+      return false;
+    }
   }
 
   setEnabled(enabled) {
-    this.saveManager.updateSettings({ readAloudOn: enabled });
+    CE.settings.set('readAloud', enabled);
   }
 
   getRate() {
-    return this.saveManager.getSettings().speechRate;
+    try {
+      const rate = CE.settings.get('speechRate');
+      return typeof rate === 'number' ? rate : 1;
+    } catch {
+      return 1;
+    }
   }
 
   setRate(rate) {
-    this.saveManager.updateSettings({ speechRate: rate });
+    CE.settings.set('speechRate', rate);
   }
 
   speak(text, options = {}) {

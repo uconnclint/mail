@@ -23,14 +23,17 @@ import { CE, mergeSaveWithDefaults } from "../engine-bridge.js";
 // (engine-bridge.js's saveMigrate — see that file for the deep-merge
 // rationale and the deliberately-NOT-enabled ctx.progress note).
 //
-// getSettings()/updateSettings() are UNCHANGED in this commit — they
-// still read/write `this.data.settings`, now backed by CE.save instead
-// of raw localStorage, with no behavior difference. A later commit
-// (AudioManager/ReadAloudManager -> CE.settings, Q11 start-muted)
-// re-points these two methods at CE.settings instead and retires
-// `settings` from the save blob — kept separate on purpose so this
-// commit is a pure backing-store swap with a verifiable zero-behavior-
-// change checklist of its own.
+// getSettings()/updateSettings() now DERIVE from CE.settings instead of
+// `this.data.settings` (see the "Mute + read-aloud -> CE.settings"
+// commit): AudioManager/ReadAloudManager read/write CE.settings
+// directly for their own isEnabled/setEnabled/getRate/setRate, and
+// SettingsScene.js reads current values straight off
+// `saveManager.getSettings()` in several places (toggle computation,
+// label refresh) — kept working, unmodified, by making these two
+// methods a pure translating VIEW over CE.settings rather than a
+// second, independent copy of the same three fields. `settings` is no
+// longer part of SAVE_DEFAULTS (engine-bridge.js) for this reason —
+// CE.settings is its one and only home now.
 // ============================================================
 
 export class SaveManager {
@@ -71,13 +74,27 @@ export class SaveManager {
     return structuredClone(this.data);
   }
 
+  // Translates CE.settings' flat {muted, readAloud, speechRate, ...}
+  // shape back into this game's original {soundOn, readAloudOn,
+  // speechRate} field names — a fresh plain object each call (unlike
+  // the original, which returned a live-referenced sub-object; every
+  // real caller only ever reads fields off the result, never mutates
+  // it, so this is behaviorally identical and slightly safer).
   getSettings() {
-    return this.data.settings;
+    return {
+      soundOn: !CE.settings.get('muted'),
+      readAloudOn: !!CE.settings.get('readAloud'),
+      speechRate: CE.settings.get('speechRate') ?? 1,
+    };
   }
 
   updateSettings(patch) {
-    Object.assign(this.data.settings, patch);
-    this.persist();
+    if (patch && typeof patch === "object") {
+      if ("soundOn" in patch) CE.settings.set('muted', !patch.soundOn);
+      if ("readAloudOn" in patch) CE.settings.set('readAloud', patch.readAloudOn);
+      if ("speechRate" in patch) CE.settings.set('speechRate', patch.speechRate);
+    }
+
     return this.getSettings();
   }
 

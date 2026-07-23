@@ -7,8 +7,11 @@ import { ReadAloudManager } from "./systems/ReadAloudManager.js";
 import { CaseGenerator } from "./systems/CaseGenerator.js";
 
 const saveManager = new SaveManager();
-const audioManager = new AudioManager(saveManager);
-const readAloudManager = new ReadAloudManager(saveManager);
+// AudioManager/ReadAloudManager no longer take saveManager — their
+// enabled-flag/rate settings are backed by CE.settings directly now
+// (see engine-bridge.js + each class's own file), not by SaveManager.
+const audioManager = new AudioManager();
+const readAloudManager = new ReadAloudManager();
 const caseGenerator = new CaseGenerator();
 
 const game = new Phaser.Game(gameConfig);

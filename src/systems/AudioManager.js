@@ -1,3 +1,5 @@
+import { CE } from "../engine-bridge.js";
+
 const CUE_LIBRARY = {
   click: [
     { frequency: 520, duration: 0.05, type: "triangle", gain: 0.08 },
@@ -27,8 +29,7 @@ const CUE_LIBRARY = {
 };
 
 export class AudioManager {
-  constructor(saveManager) {
-    this.saveManager = saveManager;
+  constructor() {
     this.context = null;
     this.masterGain = null;
     this.unlocked = false;
@@ -66,12 +67,25 @@ export class AudioManager {
     this.unlocked = true;
   }
 
+  // Reads live from CE.settings ('muted') every call — no local cache to
+  // go stale, single source of truth (same pattern as netrunner's
+  // MusicManager.isMuted()). INVERTED from the stored key on purpose:
+  // "enabled" here means audible, CE.settings stores the portfolio-wide
+  // `muted` flag (Q11: every game starts muted; a kid's tap to enable
+  // sound persists per device). A returning player's pre-engine
+  // soundOn choice was already adopted into `muted` once, before this
+  // class is ever constructed, by engine-bridge.js's
+  // legacySettingsReaders — see that file's readLegacySettings.
   isEnabled() {
-    return this.saveManager.getSettings().soundOn;
+    try {
+      return !CE.settings.get('muted');
+    } catch {
+      return false; // fail toward silent, never toward surprise sound
+    }
   }
 
   setEnabled(enabled) {
-    this.saveManager.updateSettings({ soundOn: enabled });
+    CE.settings.set('muted', !enabled);
   }
 
   playCue(cueName) {

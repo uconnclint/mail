@@ -51,20 +51,16 @@ function firstNeighborhoodId() {
 // CE FROM this file, so this file importing back from SaveManager.js
 // would be circular; same reasoning as netrunner's engine-bridge.js).
 //
-// `settings` is included here too, even though core/settings.js (not
-// core/save.js) is the ACTUAL source of truth for soundOn/readAloudOn/
-// speechRate going forward (see readLegacySettings below and
-// AudioManager.js/ReadAloudManager.js) — keeping it in SAVE_DEFAULTS
-// for now preserves mergeWithDefaults' exact original three-subtree
-// shape for this step. It stops being written/read from here once
-// AudioManager/ReadAloudManager migrate to ctx.settings.
+// `settings` (soundOn/readAloudOn/speechRate) is deliberately NOT part
+// of this shape: core/settings.js (CE.settings, not CE.save) is the
+// one and only source of truth for those three fields — see
+// readLegacySettings below and AudioManager.js/ReadAloudManager.js.
+// Keeping them out of the save blob entirely (rather than leaving a
+// second, unread copy sitting inert here) avoids exactly the kind of
+// two-systems-sharing-one-slot landmine this engine exists to
+// eliminate.
 const SAVE_DEFAULTS = {
   version: 1,
-  settings: {
-    soundOn: true,
-    readAloudOn: true,
-    speechRate: 1,
-  },
   progress: {
     unlockedNeighborhoodIds: [firstNeighborhoodId()],
     ownedCollectibleIds: [],
@@ -110,10 +106,11 @@ const isPlainObject = (v) => !!v && typeof v === 'object' && !Array.isArray(v);
  */
 export function mergeSaveWithDefaults(partialSave) {
   const partial = isPlainObject(partialSave) ? partialSave : {};
+  // eslint-disable-next-line no-unused-vars -- destructured only to EXCLUDE it below
+  const { settings: _legacySettingsIgnored, ...partialWithoutSettings } = partial;
   return {
     ...SAVE_DEFAULTS,
-    ...partial,
-    settings: { ...SAVE_DEFAULTS.settings, ...(isPlainObject(partial.settings) ? partial.settings : {}) },
+    ...partialWithoutSettings,
     progress: { ...SAVE_DEFAULTS.progress, ...(isPlainObject(partial.progress) ? partial.progress : {}) },
     stats: { ...SAVE_DEFAULTS.stats, ...(isPlainObject(partial.stats) ? partial.stats : {}) },
   };
@@ -123,9 +120,11 @@ export function mergeSaveWithDefaults(partialSave) {
 // already JSON.parsed contents of mystery-mailroom-save-v1 (the ONLY
 // entry in legacySaveKeys below, so fromKey is always that same string
 // here). Just the shared deep-merge helper above — the legacy blob's
-// `progress`/`stats` (and, for now, `settings`) subtrees all round-trip
-// through the SAME merge whether adopting a legacy key or reloading an
-// already-migrated one.
+// `progress`/`stats` subtrees round-trip through the SAME merge
+// whether adopting a legacy key or reloading an already-migrated one.
+// Any `settings` subtree on the legacy blob is deliberately dropped
+// here (mergeSaveWithDefaults excludes it) — readLegacySettings below
+// is what adopts it, into CE.settings, not CE.save.
 function migrateLegacySave(data) {
   return mergeSaveWithDefaults(data);
 }
