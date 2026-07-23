@@ -35,13 +35,20 @@ npm run build
 
 Vite outputs a static site in `dist/`.
 
-## DreamHost Deployment
+## Cloudflare Workers Deployment
+
+Mystery Mailroom deploys as a Cloudflare Workers static-assets site (moved off DreamHost
+during the clint-engine migration — see `wrangler.jsonc`).
 
 1. Run `npm install`.
-2. Run `npm run build`.
-3. Upload the contents of `dist/` to the target DreamHost web directory such as `public_html/mystery-mailroom/`.
-4. Because the Vite config uses `base: "./"`, the game can live at the root of a domain or inside a subfolder.
-5. If DreamHost caching is enabled, clear the cache after replacing the build.
+2. Run `npm run build`. Vite outputs `dist/`, and `public/_headers` rides along into
+   `dist/_headers` (Vite copies everything under `public/` verbatim).
+3. Preview the build first: `npx wrangler versions upload` (production stays untouched until
+   the preview passes a device playtest).
+4. Deploy: `npx wrangler deploy`.
+
+Local check before deploying: `npx wrangler dev --port 8805` serves the built `dist/` exactly
+as Cloudflare would (confirm `npm run build` has already produced a current `dist/`).
 
 ## Placeholder Art And Asset Swaps
 

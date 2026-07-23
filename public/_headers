@@ -1,0 +1,54 @@
+# _headers — Cloudflare Workers static-assets response headers. Lives here under public/, NOT
+# at the repo root, because Cloudflare only reads `_headers` from INSIDE the configured
+# `assets.directory` (wrangler.jsonc here points at ./dist, a Vite build output) — same
+# constraint netrunner's migration verified against Cloudflare's docs. Vite copies everything
+# under public/ verbatim into dist/, so this file lands at dist/_headers on every `npm run
+# build` with no extra build-config wiring needed.
+#
+# Rules below are shaped around mail's ACTUAL Vite build output, verified with a real
+# `npm run build` during this migration (not assumed from the no-build template games):
+#
+#   dist/index.html                       <- entry point, unhashed URL, must always revalidate
+#   dist/assets/index-XXXX.js/.css        <- Vite's own bundle, content-hashed (safe forever)
+#   dist/assets/{audio,speech,feedback}-XXXX.js  <- Vite's dynamic-import chunks, from
+#                                             engine/core/context.js's Promise.all(import(...))
+#                                             — also content-hashed, also safe forever
+#   dist/assets/images/**/*.svg           <- this game's art, copied VERBATIM (unhashed, same
+#                                             path every build) from public/assets/images/
+#                                             because LoadingScene.js loads them by runtime
+#                                             string path (this.load.image(key, "assets/...")),
+#                                             never by an ES `import` — Vite only hashes files
+#                                             it actually processes through an import
+#
+# dist/assets/ therefore mixes Vite's own content-hashed bundle files (flat, at the assets/
+# root) with this game's unhashed art (nested one level deeper, under assets/images/). A
+# blanket `/assets/*` rule — the naive continuation of critter-codex's "one rule per directory"
+# convention — would be WRONG here: Cloudflare's `*` CROSSES path segments (verified during the
+# critter-codex migration; comma-joins Cache-Control when >1 rule matches instead of letting
+# the most specific one win), so it would reach the nested SVGs too and immutable-cache art
+# that can legitimately change between builds. Split instead: extension-scoped for the flat
+# hashed bundles, directory-scoped for the nested unhashed art — the two are disjoint for
+# every file in the current build (no .js/.css lives under assets/images/, no art lives at the
+# assets/ root), so neither rule below ever double-matches the same path. If a future asset
+# ever needs to live at the boundary between these two patterns, re-verify with a real build +
+# wrangler dev + curl rather than assuming the split still holds.
+
+# Vite's own content-hashed output (main bundle + the audio/speech/feedback dynamic-import
+# chunks) — safe to cache forever, a new build always gets new filenames.
+/assets/*.js
+  Cache-Control: public, max-age=31536000, immutable
+
+/assets/*.css
+  Cache-Control: public, max-age=31536000, immutable
+
+# This game's own unhashed static art — same URL every build, so it must always revalidate or
+# a shipped art fix would never reach an already-cached Chromebook/iPad.
+/assets/images/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+# Entry point — always revalidate so a redeploy is visible on the next load.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
